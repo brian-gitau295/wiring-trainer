@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiring Trainer: learn electrical wiring</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#141f38">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wiring">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><a href="#/" class="brand">⚡ Wiring Trainer</a></header>
+<main id="app"></main>
+<footer class="foot">Practice tool only. Real mains work must be done by, or under the supervision of, a licensed electrician.</footer>
+<script src="js/lessons.js"></script>
+<script src="js/circuit-board.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Offline support. Service workers need https (GitHub Pages) or localhost.
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js'); });
+  }
+  // Ask the browser not to evict saved progress when storage is low.
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+</script>
+</body>
+</html>
